@@ -7,5 +7,5 @@ def face(f, w):
     return "@font-face{font-family:'%s';font-weight:%d;src:url(data:font/woff2;base64,%s) format('woff2')}" % ({**FONTS, 'bricolage-grotesque': 'Bricolage Grotesque', 'caveat': 'Caveat'}[f], w, b)
 t = (d / 'template.html').read_text()
 t = t.replace('/*FONTS*/', '\n'.join(f'<style id="font-{f}">{face(f, 400)}{face(f, 700)}</style>' for f in FONTS) + '\n<style>' + face('bricolage-grotesque', 800) + face('caveat', 600) + '</style>')
-t = t.replace('/*APP*/', '\n'.join((d / f).read_text() for f in ['lib.js', 'charts.js', 'themes.js', 'xlsx.js', 'app.js']))
+t = t.replace('/*APP*/', '\n'.join((d / f).read_text() for f in ['lib.js', 'charts.js', 'themes.js', 'xlsx.js', 'match.js', 'story.js', 'office.js', 'app.js']))
 (d.parent / 'index.html').write_text(t)

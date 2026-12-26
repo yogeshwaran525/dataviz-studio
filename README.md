@@ -12,10 +12,10 @@ Charts and tables for the work people actually do. Choose finance, manufacturing
   - Marketing: funnel, channel comparison, campaign trend, customer retention, campaign table
 - **Live demos.** Every chart draws itself when you point at it.
 - **Opens real spreadsheets.** It finds the header row, removes blank rows, fills merged labels, spots total rows, and lets you check the result first.
-- **Suggests charts that fit.** Open a file from the home page to see previews made with your own numbers.
+- **Suggests charts.** Describe your work in a sentence and it matches your words to charts. Paste a few numbers or open a file to see previews made with your own data.
 - **Writes the main finding.** For example: "3 of 7 causes make 80% of all defects."
 - **Fonts and colour themes.** Seven fonts and eight themes. Change any colour and save it as your own theme.
-- **Saves your work** as PNG, SVG, CSV or a project file.
+- **Downloads** as Excel, PowerPoint, Word, PDF, PNG, SVG or CSV. In the Office files the chart is a picture, and the title and data table can be edited. A project file keeps everything for later.
 
 Files are read in the browser and are not uploaded anywhere.
 
@@ -37,6 +37,9 @@ python3 src/build.py
 | `src/themes.js` | Fonts and colour themes |
 | `src/xlsx.js` | The Excel reader, header detection and chart matching |
 | `src/app.js` | The gallery, editor, undo, saving and downloads |
+| `src/match.js` | Matching a sentence to charts |
+| `src/story.js` | The intro film |
+| `src/office.js` | Writing Excel, PowerPoint, Word and PDF files |
 | `src/lib.js` | Reading numbers and dates, colour maths, text measuring |
 | `src/template.html` | Page layout and styles |
 
