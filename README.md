@@ -2,7 +2,7 @@
 
 Charts and tables for the work people actually do. Choose finance, manufacturing or marketing, open an Excel or CSV file, and get a chart that explains itself.
 
-![The gallery, showing the finance charts](docs/gallery.png)
+![The home page, with a sheet of numbers rising into bars](docs/gallery.png)
 
 ## What it does
 
@@ -10,11 +10,11 @@ Charts and tables for the work people actually do. Choose finance, manufacturing
   - Finance: profit and loss waterfall, budget vs actual, cash flow, expense split, financial table
   - Manufacturing: defect Pareto, control chart, machine efficiency (OEE), production vs target, downtime table
   - Marketing: funnel, channel comparison, campaign trend, customer retention, campaign table
-- **Live demos.** Every chart draws itself when you point at it.
+- **Live demos.** Point at a chart in the list and it draws itself beside it.
 - **Opens real spreadsheets.** It finds the header row, removes blank rows, fills merged labels, spots total rows, and lets you check the result first.
 - **Suggests charts.** Describe your work in a sentence and it matches your words to charts. Paste a few numbers or open a file to see previews made with your own data.
 - **Writes the main finding.** For example: "3 of 7 causes make 80% of all defects."
-- **Fonts and colour themes.** Seven fonts and eight themes. Change any colour and save it as your own theme.
+- **Fonts and colour themes.** Eight fonts and nine themes. Change any colour and save it as your own theme.
 - **Downloads** as Excel, PowerPoint, Word, PDF, PNG, SVG or CSV. In the Office files the chart is a picture, and the title and data table can be edited. A project file keeps everything for later.
 
 Files are read in the browser and are not uploaded anywhere.
@@ -38,12 +38,19 @@ python3 src/build.py
 | `src/xlsx.js` | The Excel reader, header detection and chart matching |
 | `src/app.js` | The gallery, editor, undo, saving and downloads |
 | `src/match.js` | Matching a sentence to charts |
-| `src/story.js` | The intro film |
+| `src/scene.mjs` | The opening 3D scene. `src/scene.js` is the bundled copy the page uses |
 | `src/office.js` | Writing Excel, PowerPoint, Word and PDF files |
 | `src/lib.js` | Reading numbers and dates, colour maths, text measuring |
 | `src/template.html` | Page layout and styles |
 
-It is written in plain JavaScript and SVG, with no libraries.
+The charts, the Excel reader and the file downloads are plain JavaScript and SVG with no libraries. Only the opening scene uses one, [three.js](https://threejs.org) (MIT licence, see `src/three-LICENSE.txt`). After changing `src/scene.mjs`, bundle it again from inside `src/`:
+
+```
+npm install --no-save three esbuild
+npx esbuild scene.mjs --bundle --minify --format=iife --global-name=Scene3D --outfile=scene.js
+```
+
+Then build the page as above.
 
 ## How the numbers are worked out
 
