@@ -14,7 +14,7 @@ Charts and tables for the work people actually do. Choose finance, manufacturing
 - **Opens real spreadsheets.** It finds the header row, removes blank rows, fills merged labels, spots total rows, and lets you check the result first.
 - **Suggests charts that fit.** Open a file from the home page to see previews made with your own numbers.
 - **Writes the main finding.** For example: "3 of 7 causes make 80% of all defects."
-- **Fonts and colour themes.** Six fonts and seven themes. Change any colour and save it as your own theme.
+- **Fonts and colour themes.** Seven fonts and eight themes. Change any colour and save it as your own theme.
 - **Saves your work** as PNG, SVG, CSV or a project file.
 
 Files are read in the browser and are not uploaded anywhere.

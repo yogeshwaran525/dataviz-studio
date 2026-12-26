@@ -10,8 +10,8 @@ const IND = {
   marketing: {name: 'Marketing', who: 'Campaigns, channels and customers', l: ['#cf1d7d','#e08a00','#1b98a8','#5a55d6','#5c9a2f'], d: ['#ea5ba5','#d98a10','#22a2b2','#8583f0','#6aa83c']}
 };
 const SURF = {
-  light: {bg: '#ffffff', ink: '#13242e', sub: '#52646f', grid: '#dde4e8', soft: '#eef2f4', base: '#3b5566'},
-  dark: {bg: '#10212b', ink: '#eef4f7', sub: '#a3b5bf', grid: '#2b404c', soft: '#1a2f3b', base: '#a9c0cc'}
+  light: {bg: '#ffffff', ink: '#1d1b2c', sub: '#5f5a68', grid: '#e8e2da', soft: '#f5f0e8', base: '#3b5566'},
+  dark: {bg: '#262235', ink: '#fff6ea', sub: '#b9b0c4', grid: '#433d57', soft: '#332e44', base: '#cfc6dc'}
 };
 
 /* ---------- numbers ---------- */
@@ -311,8 +311,8 @@ const prepare = (id, o) => {
   return {rows, notes, multi: mk ? M[mk.k].map(j => o.cols[j] || `Column ${j + 1}`) : []};
 };
 const render = (id, o, W, H, {t = 1, bare = false, exp = false, dark = o.bg === 'dark', style = ''} = {}) => {
-  const q = CHARTS[id], p = prepare(id, o); if (p.bad) return p; const pal = palette(q.ind, o, dark), th = {...SURF[dark ? 'dark' : 'light'], base: pal[5]}; FONT = (FONTS[o.font] || FONTS.overpass)[1];
-  const c = {W, H, o, t, bare, exp, th, pal, main: pal[0], alt: pal[1], s: '', ...p, head: k => o.cols[o.map[k]] || q.roles.find(r => r.k === k).name, tint: (x, base = pal[0]) => mix(th.bg, base, x), q: (a, b) => ease((t - a) / (b - a)), p: (i, n, span = .5) => ease((t - i / Math.max(1, n) * (1 - span)) / span)};
+  const q = CHARTS[id], p = prepare(id, o); if (p.bad) return p; const pal = palette(q.ind, o, dark), [m, a] = slots(id, o), th = {...SURF[dark ? 'dark' : 'light'], base: pal[5]}; FONT = (FONTS[o.font] || FONTS['dm-sans'])[1];
+  const c = {W, H, o, t, bare, exp, th, pal, main: pal[m], alt: pal[a], s: '', ...p, head: k => o.cols[o.map[k]] || q.roles.find(r => r.k === k).name, tint: (x, base = pal[m]) => mix(th.bg, base, x), q: (a, b) => ease((t - a) / (b - a)), p: (i, n, span = .5) => ease((t - i / Math.max(1, n) * (1 - span)) / span)};
   q.f(c); const bg = bare || o.bg === 'none' ? '' : `<rect width="${r1(c.W)}" height="${r1(c.H)}" fill="${th.bg}"/>`;
   return {W: c.W, H: c.H, say: c.say, notes: c.notes, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${r1(c.W)} ${r1(c.H)}" width="${r1(c.W)}" height="${r1(c.H)}" font-family="${FONT}" role="img" aria-label="${esc(`${q.n}: ${bare ? q.use : (o.title ? o.title + '. ' : '') + c.say}`)}">${style}${bg}${c.s}</svg>`};
 };
