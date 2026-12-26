@@ -10,5 +10,7 @@ const themeOf = id => Object.hasOwn(mine, id) ? mine[id] : Object.hasOwn(THEMES,
 /* The same colour, lightened only as far as it must be to read on the dark background */
 const forDark = h => { let c = h; for (let i = 0; i < 12 && (lum(c) + .05) / (lum(SURF.dark.bg) + .05) < 4.2; i++) c = mix(c, '#ffffff', .12); return c; };
 /* Red and orange read as bad news. Where a chart sets good against bad, themes led by such a colour lend it to the bad side */
-const GOODBAD = new Set(['profit-waterfall', 'budget-actual', 'cash-flow']), slots = (id, o) => { const g = GOODBAD.has(id) && themeOf(o.theme).good; return g ? [g, 0] : [0, 1]; };
+const GOODBAD = new Set(['profit-waterfall', 'budget-actual', 'cash-flow']), ALERT = new Set(['control-chart', 'machine-oee', 'production-target']), WARN = {ledger: 1, ocean: 1, forest: 1, berry: 1, safe: 4};
+/* These charts use their main colour for the problem, so it must not be a theme's green or blue */
+const slots = (id, o) => { if (ALERT.has(id)) return WARN[o.theme] ? [WARN[o.theme], 0] : [0, 1]; const g = GOODBAD.has(id) && themeOf(o.theme).good; return g ? [g, 0] : [0, 1]; };
 const palette = (ind, o, dark) => { const t = themeOf(o.theme), base = t.c ? t.c.map(h => dark ? forDark(h) : h) : [...IND[ind][dark ? 'd' : 'l'], dark ? SURF.dark.base : QUIET]; return base.map((h, i) => o.cs?.[i] || h); };
