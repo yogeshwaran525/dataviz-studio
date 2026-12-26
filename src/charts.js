@@ -56,7 +56,7 @@ const tickW = (c, tk, f) => Math.max(...tk.map(t => tw(f(t), c.bare ? 11 : 12)))
 
 /* Title, main finding, legend. Returns the room left for the plot. */
 const frame = (c, say, leg = []) => {
-  c.say = say; const p = c.bare ? 2 : c.W < 560 ? 18 : 34; let y = p;
+  if (c.o.hideL) leg = [];  c.say = say; const p = c.bare ? 2 : c.W < 560 ? 18 : 34; let y = p;
   if (!c.bare) {
     if (c.o.title) wrap(c.o.title, c.W - 2 * p, 25, 700).forEach(l => { y += 25; c.s += T(c, p, y, l, {s: 25, w: 700}); y += 4; });
     const sub = c.o.find ? say : c.o.sub;
@@ -314,7 +314,7 @@ const prepare = (id, o) => {
 };
 /* Small pictures for lists: the shape of your data with no text. A shrunken chart is unreadable at this size */
 const mini = (id, o, dark) => {
-  const q = CHARTS[id], r = prepare(id, o), W = 120, H = 72, pal = palette(q.ind, o, dark), [a, b] = slots(id, o), bg = SURF[dark ? 'dark' : 'light'].bg, base = pal[5], main = pal[a], alt = pal[b], soft = (f, x = .2) => mix(bg, f, x), S = []; if (dark) o = {...o, bg: 'dark'};
+  const q = CHARTS[id], r = prepare(id, o), W = 120, H = 72, pal = palette(q.ind, o, dark), [a, b] = slots(id, o), bg = dark ? '#262c2a' : '#ffffff', base = pal[5], main = pal[a], alt = pal[b], soft = (f, x = .2) => mix(bg, f, x), S = []; if (dark) o = {...o, bg: 'dark'};
   const box = (x, y, w, h, f, k = 1.5) => { if (w > 0 && h > 0) S.push(`<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${Math.min(k, w / 2, h / 2)}" fill="${f}"/>`); }, line = (p, f, w = 2.5) => S.push(`<path d="${poly(p)}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`), dot = (p, f, k = 3) => S.push(`<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="${k}" fill="${f}"/>`);
   const cols = (D, n = 10) => { const d = D.slice(0, n), s = W / d.length, w = Math.min(s * .7, 22); return d.map((v, i) => ({v, x: s * (i + .5) - w / 2, m: s * (i + .5), w})); }, scale = (lo, hi) => v => H - 2 - (v - lo) / (hi - lo || 1) * (H - 4), rowsOf = (D, n = 5) => { const d = D.slice(0, n), s = H / d.length; return d.map((v, i) => ({v, y: s * i, s, m: s * (i + .5)})); };
   const D = r.rows || [], draw = {
@@ -335,7 +335,7 @@ const mini = (id, o, dark) => {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" aria-hidden="true">${S.join('')}</svg>`;
 };
 const render = (id, o, W, H, {t = 1, bare = false, exp = false, dark = o.bg === 'dark', style = ''} = {}) => {
-  const q = CHARTS[id], p = prepare(id, o); if (p.bad) return p; const pal = palette(q.ind, o, dark), [m, a] = slots(id, o), th = {...SURF[dark ? 'dark' : 'light'], base: pal[5]}; FONT = (FONTS[o.font] || FONTS.archivo)[1];
+  const q = CHARTS[id], p = prepare(id, o); if (p.bad) return p; if (o.hideT) o = {...o, title: ''}; const pal = palette(q.ind, o, dark), [m, a] = slots(id, o), th = {...SURF[dark ? 'dark' : 'light'], base: pal[5]}; FONT = (FONTS[o.font] || FONTS.archivo)[1];
   const c = {W, H, o, t, bare, exp, th, pal, main: pal[m], alt: pal[a], s: '', ...p, head: k => o.cols[o.map[k]] || q.roles.find(r => r.k === k).name, tint: (x, base = pal[m]) => mix(th.bg, base, x), q: (a, b) => ease((t - a) / (b - a)), p: (i, n, span = .5) => ease((t - i / Math.max(1, n) * (1 - span)) / span)};
   q.f(c); const bg = bare || o.bg === 'none' ? '' : `<rect width="${r1(c.W)}" height="${r1(c.H)}" fill="${th.bg}"/>`;
   return {W: c.W, H: c.H, say: c.say, notes: c.notes, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${r1(c.W)} ${r1(c.H)}" width="${r1(c.W)}" height="${r1(c.H)}" font-family="${FONT}" role="img" aria-label="${esc(`${q.n}: ${bare ? q.use : (o.title ? o.title + '. ' : '') + c.say}`)}">${style}${bg}${c.s}</svg>`};

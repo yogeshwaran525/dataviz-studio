@@ -4,9 +4,9 @@ Charts and tables for the work people actually do. Choose finance, manufacturing
 
 ![The home page, with a sheet of numbers rising into bars](docs/gallery.png)
 
-![The finance board, with five charts](docs/board.png)
+![The chart picker, with fifteen chart cards](docs/picker.png)
 
-![The editor, with data, chart and options side by side](docs/editor.png)
+![The editor, with chart parts, settings, the chart and its data](docs/editor.png)
 
 ## What it does
 
@@ -14,8 +14,8 @@ Charts and tables for the work people actually do. Choose finance, manufacturing
   - Finance: profit and loss waterfall, budget vs actual, cash flow, expense split, financial table
   - Manufacturing: defect Pareto, control chart, machine efficiency (OEE), production vs target, downtime table
   - Marketing: funnel, channel comparison, campaign trend, customer retention, campaign table
-- **Industry boards.** Finance, marketing and manufacturing each open as a dashboard. Your saved charts take the place of the samples.
-- **Live demos.** Point at a chart in the library and it draws itself.
+- **Chart picker.** Browse by industry or by shape. The cards move when you point at them.
+- **Editor.** Chart parts and switches on the left, settings beside them, the chart in the middle and an editable data table below.
 - **One set of data, many charts.** The editor lists the other charts that fit your data, and switches in one click.
 - **Saved charts.** Your work is kept in the browser, where you can copy, delete and reopen it. Press Ctrl K to find anything.
 - **Opens real spreadsheets.** It finds the header row, removes blank rows, fills merged labels, spots total rows, and lets you check the result first.
